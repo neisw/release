@@ -15704,6 +15704,42 @@ bundles:
       - cluster: core-ci
         namespace: ship-status
 
+  - name: grafana-config
+    gsm_secrets:
+      - collection: loki-ci
+        group: grafana-config
+        fields:
+          - grafana--dot--ini
+    sync_to_cluster: true
+    targets:
+      - cluster: core-ci
+        namespace: grafana-loki
+
+  - name: grafana-datasources
+    gsm_secrets:
+      - collection: loki-ci
+        group: grafana-datasources
+        fields:
+          - loki--dot--yaml
+    sync_to_cluster: true
+    targets:
+      - cluster: core-ci
+        namespace: grafana-loki
+
+  - name: grafana-sso-redhat-oidc-credentials
+    gsm_secrets:
+      - collection: loki-ci
+        group: grafana-sso-redhat-oidc-credentials
+        fields:
+          - audience
+          - client-id
+          - client-secret
+          - receiver-url
+    sync_to_cluster: true
+    targets:
+      - cluster: core-ci
+        namespace: grafana-loki
+
   - name: grafana-ci-monitoring-secret
     gsm_secrets:
       - collection: test-platform-infra
